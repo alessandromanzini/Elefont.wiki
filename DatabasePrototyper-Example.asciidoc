@@ -1,0 +1,82 @@
+    public class DatabaseService : DatabasePrototyper
+    
+        // The first parameter specifies the maximum number of connections for this client/server, while the second specifies how many 
+        // connections should be kept active at all times
+        public DatabaseService() : base(20, 5, Environment.GetEnvironmentVariable("DATABASE_URL"))
+        {
+        }
+
+        // Example query
+        public IEnumerable<Product> GetProducts(int user_id)
+        {
+            List<Product> products = new();
+            SELECT("p.id, p.ean, p.name, p.image_path, p.price, p.expiring_date, p.created_at, p.deleted, p.deletion_date")
+                .FROM("Products p")
+                .INNER_JOIN("PVs pv", "pv.id = p.pv_id")
+                .INNER_JOIN("Users u", "pv.id = u.pv_id")
+                .INNER_JOIN("Sections s", "s.id = p.section_id")
+                .WHERE($"u.id = {user_id}")
+                .Post(Conn, (query) =>
+                {
+                    products.Add(new()
+                        {
+                            Id = query.GetInt32(0),
+                            EAN = query.GetString(1),
+                            Name = query.GetString(2),
+                            Image = query.GetString(3),
+                            Price = query.GetDouble(4),
+                            ExpiringDate = query.GetDateTime(5),
+                            InsertionDate = query.GetDateTime(6),
+                            IsDeleted = query.GetBoolean(7),
+                            DeletionDate = query.GetNullableDateTime(8).GetValueOrDefault()
+                        });
+                });
+            return products;
+        }
+
+        // Example insertion
+        public void AddProduct(Product product)
+        {
+            if(product is null)
+            {
+                throw new NullReferenceException();
+            }
+            //if any of these values is equal to null, NULL keyword will be inserted
+            INSERT_INTO("Products", "id, ean, name")
+                .VALUES(p.Id, p.EAN, p.Name)
+                .Post(Conn);
+        }
+
+        // Example detailed insertion
+        public void AddProduct(Product product)
+        {
+            if(product is null)
+            {
+                throw new NullReferenceException();
+            }
+            // If any of the values is equal to null, DEFAULT keyword will be inserted if "?" is prefixed.
+            // Otherwise it will be NULL.
+            INSERT_INTO("Products", "id, ean, name")
+                .DEFINED_VALUES("{0}, {1}, ?{2}", p.Id, p.EAN, p.Name)
+                .Post(Conn);
+        }
+    
+        // Example update
+        public void UpdateProduct(int id, Product product)
+        {
+            if(product is null)
+            {
+                throw new NullReferenceException();
+            }
+            UPDATE("Products", $"id = {product.Id}, ean = {product.EAN}, name = {product.Name}")
+                .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
+                .Post(Conn);
+        }
+
+        // Example delete
+        public void DeleteProduct(int id)
+        {
+            DELETE_FROM("Products")
+                .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
+                .Post(Conn);
+        }
