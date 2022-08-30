@@ -1,8 +1,8 @@
         // Inherit DatabasePrototyper to access the methods and the constructors.
         public class DatabaseService : DatabasePrototyper
     
-        // The first parameter specifies the maximum number of connections for this client/server, while the second specifies how many 
-        // connections should be kept active at all times
+        // The first parameter specifies the maximum number of connections for this client/server, 
+        // while the second specifies how many connections should be kept active at all times
         public DatabaseService() : base(20, 5, Environment.GetEnvironmentVariable("DATABASE_URL"))
         {
         }
