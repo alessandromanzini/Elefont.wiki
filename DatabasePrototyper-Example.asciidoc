@@ -46,6 +46,7 @@
             INSERT_INTO("Products", "id, ean, name")
                 .VALUES(p.Id, p.EAN, p.Name)
                 .Post(Conn);
+            // id = 1, ean = "88", name = null -> Generated SQL: INSERT INTO Products(id, ean, name) VALUES('1', '88', NULL);
         }
 
         // Example detailed insertion
@@ -60,6 +61,7 @@
             INSERT_INTO("Products", "id, ean, name")
                 .DEFINED_VALUES("{0}, {1}, ?{2}", p.Id, p.EAN, p.Name)
                 .Post(Conn);
+            // id = 1, ean = null, name = null -> Generated SQL: INSERT INTO Products(id, ean, name) VALUES('1', NULL, DEFAULT);
         }
     
         // Example update
