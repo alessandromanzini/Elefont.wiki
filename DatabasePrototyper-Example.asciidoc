@@ -1,5 +1,5 @@
-// Inherit DatabasePrototyper to access the methods and the constructors.
-public class DatabaseService : DatabasePrototyper
+        // Inherit DatabasePrototyper to access the methods and the constructors.
+        public class DatabaseService : DatabasePrototyper
     
         // The first parameter specifies the maximum number of connections for this client/server, while the second specifies how many 
         // connections should be kept active at all times
