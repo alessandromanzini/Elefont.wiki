@@ -83,3 +83,28 @@
                 .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
                 .Post(Conn);
         }
+
+        // Complex DO Example
+        public void AddWorker(Worker worker)
+        {
+            DO()
+               .DECLARE(new string[] { "WorkerId:INT" })
+               .BEGIN()
+                    .INSERT_INTO("Workers", "pv_id, name, surname, fiscalcode, birthplace, birthdate, email")
+                    .VALUES(
+                        worker.PV_Id,
+                        worker.Name,
+                        worker.Surname,
+                        worker.FiscalCode,
+                        worker.Birthplace,
+                        worker.Birthdate.Date,
+                        worker.Email,
+                        worker.DPI_Notes,
+                        worker.IsDPIChecked,
+                        worker.IsAssociate)
+                    .RETURNING("id", "WorkerId").SEMICOLON()
+                    .INSERT_INTO("WorkerSections", "worker_id, section_id")
+                    .VALUES("WorkerId", worker.Section.Id)
+                    .END()
+                .Post(Conn);
+       }
