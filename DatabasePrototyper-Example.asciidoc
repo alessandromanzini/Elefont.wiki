@@ -42,7 +42,7 @@
             {
                 throw new NullReferenceException();
             }
-            //if any of these values is equal to null, NULL keyword will be inserted
+            // If any of these values is equal to null, NULL keyword will be inserted
             INSERT_INTO("Products", "id, ean, name")
                 .VALUES(p.Id, p.EAN, p.Name)
                 .Post(Conn);
