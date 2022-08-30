@@ -88,7 +88,7 @@
         public void AddWorker(Worker worker)
         {
             DO()
-               .DECLARE(new string[] { "WorkerId:INT" })
+               .DECLARE("WorkerId:INT")
                .BEGIN()
                     .INSERT_INTO("Workers", "pv_id, name, surname, fiscalcode, birthplace, birthdate, email")
                     .VALUES(
