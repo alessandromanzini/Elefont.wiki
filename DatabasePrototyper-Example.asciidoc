@@ -98,10 +98,7 @@
                         worker.FiscalCode,
                         worker.Birthplace,
                         worker.Birthdate.Date,
-                        worker.Email,
-                        worker.DPI_Notes,
-                        worker.IsDPIChecked,
-                        worker.IsAssociate)
+                        worker.Email)
                     .RETURNING("id", "WorkerId").SEMICOLON()
                     .INSERT_INTO("WorkerSections", "worker_id, section_id")
                     .VALUES("WorkerId", worker.Section.Id)
