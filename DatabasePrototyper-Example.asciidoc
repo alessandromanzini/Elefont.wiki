@@ -17,7 +17,7 @@
                 .INNER_JOIN("Users u", "pv.id = u.pv_id")
                 .INNER_JOIN("Sections s", "s.id = p.section_id")
                 .WHERE($"u.id = {user_id}")
-                .Post(Conn, (query) =>
+                .Post((query) =>
                 {
                     products.Add(new()
                         {
@@ -45,7 +45,7 @@
             // If any of these values is equal to null, NULL keyword will be inserted
             INSERT_INTO("Products", "id, ean, name")
                 .VALUES(p.Id, p.EAN, p.Name)
-                .Post(Conn);
+                .Post();
             // id = 1, ean = "88", name = null -> Generated SQL: INSERT INTO Products(id, ean, name) VALUES('1', '88', NULL);
         }
 
@@ -60,7 +60,7 @@
             // Otherwise it will be NULL.
             INSERT_INTO("Products", "id, ean, name")
                 .DEFINED_VALUES("{0}, {1}, ?{2}", p.Id, p.EAN, p.Name)
-                .Post(Conn);
+                .Post();
             // id = 1, ean = null, name = null -> Generated SQL: INSERT INTO Products(id, ean, name) VALUES('1', NULL, DEFAULT);
         }
     
@@ -73,7 +73,7 @@
             }
             UPDATE("Products", $"id = {product.Id}, ean = {product.EAN}, name = {product.Name}")
                 .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
-                .Post(Conn);
+                .Post();
         }
 
         // Example delete
@@ -81,7 +81,7 @@
         {
             DELETE_FROM("Products")
                 .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
-                .Post(Conn);
+                .Post();
         }
 
         // Complex DO Example
@@ -103,5 +103,5 @@
                     .INSERT_INTO("WorkerSections", "worker_id, section_id")
                     .VALUES("WorkerId", worker.Section.Id)
                     .END()
-                .Post(Conn);
+                .Post();
        }
