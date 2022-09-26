@@ -60,7 +60,7 @@
                             DeletionDate = query.GetNullableDateTime(8).GetValueOrDefault()
                         });
                     });
-                return products;
+            return products;
         }
 
         // Example insertion
