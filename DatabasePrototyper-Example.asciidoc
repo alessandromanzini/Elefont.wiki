@@ -38,7 +38,7 @@
         // Example Post<T> query
         public IEnumerable<Product> GetProducts(int user_id)
         {
-            List<Product> products =
+            IEnumerable<Product> products =
                 SELECT("p.id, p.ean, p.name, p.image_path, p.price, p.expiring_date, p.created_at, p.deleted, p.deletion_date")
                     .FROM("Products p")
                     .INNER_JOIN("PVs pv", "pv.id = p.pv_id")
