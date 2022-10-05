@@ -100,7 +100,7 @@
                 throw new NullReferenceException();
             }
             UPDATE("Products", $"id = {product.Id}, ean = {product.EAN}, name = {product.Name}")
-                .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
+                .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works if the variable is number type
                 .Post();
         }
 
