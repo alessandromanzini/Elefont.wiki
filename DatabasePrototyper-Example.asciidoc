@@ -108,7 +108,7 @@
         public void DeleteProduct(int id)
         {
             DELETE_FROM("Products")
-                .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works
+                .WHERE("id = {0}", id) //.WHERE($"id = {id}") also works if the variable is number type
                 .Post();
         }
 
